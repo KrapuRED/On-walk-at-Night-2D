@@ -25,24 +25,17 @@ public class TransitionManager : MonoBehaviour
 
     public void LoadScene(string sceneName)
     {
-        StartCoroutine(StartLoadScene(sceneName));
-    }
-
-    IEnumerator StartLoadScene(string sceneName)
-    {
         if (!isTransitioning)
         {
             isTransitioning = true;
 
             //animator.SetTrigger("FadeIn");
 
-            yield return new WaitForSecondsRealtime(1f);
-            SceneManager.LoadScene(sceneName);
+            SceneManager.LoadSceneAsync(sceneName);
             OnSceneChanged?.Invoke(sceneName);
             //animator.SetTrigger("FadeOut");
             isTransitioning = false;
             Time.timeScale = 1f;
         }
-
     }
 }
